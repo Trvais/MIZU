@@ -70,7 +70,7 @@ export function Roles() {
       <Encabezado titulo="Roles y permisos" icono="fa-user-shield" subtitulo="Permisos granulares por módulo y acción. El menú y los botones se muestran según estos permisos.">
         {puede('roles:crear') && (
           <button className="btn btn-sm btn-primary" onClick={() => abrir(null)}>
-            <i className="fa-solid fa-plus me-1" />
+            <i className="fas fa-plus me-1" />
             Nuevo rol
           </button>
         )}
@@ -82,7 +82,7 @@ export function Roles() {
               <div className="card-body">
                 <div className="d-flex justify-content-between align-items-start">
                   <h5 className="h6 mb-1">
-                    <i className={`fa-solid ${r.esSistema ? 'fa-crown text-warning' : 'fa-user-tag text-primary'} me-2`} />
+                    <i className={`fas ${r.esSistema ? 'fa-crown text-warning' : 'fa-user-tag text-primary'} me-2`} />
                     {r.nombre}
                   </h5>
                   <span className="badge text-bg-light border">{r.usuarios} usuario(s)</span>
@@ -92,12 +92,12 @@ export function Roles() {
               </div>
               <div className="card-footer bg-body d-flex gap-2">
                 <button className="btn btn-sm btn-outline-primary" onClick={() => abrir(r)}>
-                  <i className={`fa-solid ${puede('roles:editar') && !r.esSistema ? 'fa-pen-to-square' : 'fa-eye'} me-1`} />
+                  <i className={`fas ${puede('roles:editar') && !r.esSistema ? 'fa-pen-to-square' : 'fa-eye'} me-1`} />
                   {puede('roles:editar') && !r.esSistema ? 'Editar permisos' : 'Ver permisos'}
                 </button>
                 {puede('roles:eliminar') && !r.esSistema && (
                   <button className="btn btn-sm btn-outline-danger ms-auto" onClick={() => setAEliminar(r)} title="Eliminar">
-                    <i className="fa-solid fa-trash" />
+                    <i className="fas fa-trash" />
                   </button>
                 )}
               </div>
@@ -110,7 +110,7 @@ export function Roles() {
         <form onSubmit={enviar}>
           {editando?.esSistema && (
             <div className="alert alert-info small py-2">
-              <i className="fa-solid fa-circle-info me-1" />
+              <i className="fas fa-circle-info me-1" />
               El rol Administrador es del sistema y siempre conserva todos los permisos.
             </div>
           )}
@@ -157,7 +157,7 @@ export function Roles() {
                     ))}
                     <td>
                       <button type="button" className="btn btn-sm btn-link py-0" disabled={soloLectura} onClick={() => alternarModulo(m)}>
-                        <i className="fa-solid fa-check-double" />
+                        <i className="fas fa-check-double" />
                       </button>
                     </td>
                   </tr>
@@ -169,7 +169,7 @@ export function Roles() {
             <button type="button" className="btn btn-light" onClick={cerrar}>Cerrar</button>
             {!soloLectura && (
               <button className="btn btn-primary" disabled={guardar.isPending}>
-                <i className="fa-solid fa-floppy-disk me-1" />
+                <i className="fas fa-floppy-disk me-1" />
                 Guardar
               </button>
             )}

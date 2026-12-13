@@ -60,24 +60,57 @@ body {
   padding: 0.75rem 0.6rem 1.5rem;
   flex: 1;
 }
+/* Grupos del menú lateral: botón + <ul class="dropdown-menu" role="menu"> en línea */
+.mizu-grupo-menu { margin-bottom: 0.25rem; }
 .mizu-grupo {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.55;
-  padding: 0.6rem 0.75rem 0.25rem;
-}
-.mizu-link {
   display: flex;
   align-items: center;
-  padding: 0.45rem 0.75rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.55rem 0.75rem;
   border-radius: 0.5rem;
-  color: rgba(255, 255, 255, 0.82);
-  text-decoration: none;
+}
+.mizu-grupo:hover, .mizu-grupo.show { color: #fff; }
+.mizu-grupo:hover { background: rgba(255, 255, 255, 0.06); }
+.mizu-grupo:focus-visible { outline: 2px solid #7cc4ff; outline-offset: -2px; }
+.mizu-flecha { font-size: 0.65rem; transition: transform 0.15s ease; }
+.mizu-flecha.girada { transform: rotate(180deg); }
+
+.mizu-sidebar .dropdown-menu {
+  position: static;
+  float: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0.1rem 0 0.35rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  --bs-dropdown-link-color: rgba(255, 255, 255, 0.82);
+  --bs-dropdown-link-hover-color: #fff;
+  --bs-dropdown-link-hover-bg: rgba(255, 255, 255, 0.08);
+  --bs-dropdown-link-active-color: #fff;
+  --bs-dropdown-link-active-bg: rgba(124, 196, 255, 0.22);
+}
+.mizu-sidebar .dropdown-item {
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem 0.45rem 1.1rem;
   margin-bottom: 2px;
 }
-.mizu-link:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-.mizu-link.active { background: rgba(124, 196, 255, 0.22); color: #fff; font-weight: 600; }
+.mizu-sidebar .dropdown-item.active { font-weight: 600; }
+.mizu-sidebar .dropdown-item:focus-visible { outline: 2px solid #7cc4ff; outline-offset: -2px; }
+
+/* Desplegables controlados por React (sin Popper): se anclan bajo su botón */
+.dropdown > .dropdown-menu { top: 100%; left: 0; margin-top: var(--bs-dropdown-spacer); }
+.dropdown > .dropdown-menu.dropdown-menu-end { right: 0; left: auto; }
+.mizu-sidebar .dropdown > .dropdown-menu { margin-top: 0; }
+.dropdown-item:focus-visible { outline: 2px solid var(--mizu-azul); outline-offset: -2px; }
 
 .mizu-principal { margin-left: var(--mizu-sidebar); min-height: 100vh; display: flex; flex-direction: column; }
 .mizu-navbar { height: 60px; }

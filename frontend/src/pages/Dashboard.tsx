@@ -54,7 +54,7 @@ function etiquetaPeriodo(p: string, agrupar: 'dia' | 'mes') {
 function Kpi({ titulo, valor, icono, color, detalle, enlace }: { titulo: string; valor: string; icono: string; color: string; detalle?: string; enlace?: string }) {
   const cuerpo = (
     <div className="kpi d-flex gap-3 align-items-start">
-      <span className={`kpi-icono bg-${color}-subtle text-${color}-emphasis`}><i className={`fa-solid ${icono}`} /></span>
+      <span className={`kpi-icono bg-${color}-subtle text-${color}-emphasis`}><i className={`fas ${icono}`} /></span>
       <div className="min-w-0">
         <div className="kpi-titulo">{titulo}</div>
         <div className="kpi-valor text-body">{valor}</div>
@@ -241,7 +241,7 @@ export function Dashboard() {
             accion={puede('stock:ver') && <Link to="/stock?estado=bajo" className="small">Ver todos</Link>}
           >
             {!data.stockBajo.length ? (
-              <div className="text-success small"><i className="fa-solid fa-circle-check me-1" />Todos los productos están sobre su stock mínimo.</div>
+              <div className="text-success small"><i className="fas fa-circle-check me-1" />Todos los productos están sobre su stock mínimo.</div>
             ) : (
               <table className="table table-sm mb-0">
                 <thead><tr><th>Producto</th><th className="text-end">Stock</th><th className="text-end">Mínimo</th><th /></tr></thead>

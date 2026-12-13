@@ -177,7 +177,7 @@ export function CrudPage<T extends { id: number; activo?: boolean }>(p: Props<T>
             {p.reporte && <BotonExportar reporte={p.reporte} params={{ q: busqueda }} />}
             {puede(`${p.modulo}:crear`) && (
               <button className="btn btn-sm btn-primary" onClick={abrirNuevo}>
-                <i className="fa-solid fa-plus me-1" />
+                <i className="fas fa-plus me-1" />
                 Nuevo
               </button>
             )}
@@ -209,18 +209,18 @@ export function CrudPage<T extends { id: number; activo?: boolean }>(p: Props<T>
                       {puede(`${p.modulo}:editar`) && (
                         <>
                           <button className="btn btn-sm btn-link" title="Editar" onClick={() => abrirEditar(r)}>
-                            <i className="fa-solid fa-pen-to-square" />
+                            <i className="fas fa-pen-to-square" />
                           </button>
                           {r.activo !== undefined && (
                             <button className={`btn btn-sm btn-link ${r.activo ? 'text-warning' : 'text-success'}`} title={r.activo ? 'Desactivar' : 'Activar'} onClick={() => cambiarEstado.mutate(r)}>
-                              <i className={`fa-solid ${r.activo ? 'fa-toggle-on' : 'fa-toggle-off'}`} />
+                              <i className={`fas ${r.activo ? 'fa-toggle-on' : 'fa-toggle-off'}`} />
                             </button>
                           )}
                         </>
                       )}
                       {puede(`${p.modulo}:eliminar`) && (
                         <button className="btn btn-sm btn-link text-danger" title="Eliminar" onClick={() => setAEliminar(r)}>
-                          <i className="fa-solid fa-trash" />
+                          <i className="fas fa-trash" />
                         </button>
                       )}
                     </td>
@@ -250,7 +250,7 @@ export function CrudPage<T extends { id: number; activo?: boolean }>(p: Props<T>
             <button type="button" className="btn btn-light" onClick={cerrar}>Cancelar</button>
             <button type="submit" className="btn btn-primary" disabled={guardar.isPending}>
               {guardar.isPending && <span className="spinner-border spinner-border-sm me-1" />}
-              <i className="fa-solid fa-floppy-disk me-1" />
+              <i className="fas fa-floppy-disk me-1" />
               Guardar
             </button>
           </div>

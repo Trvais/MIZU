@@ -51,7 +51,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div key={a.id} className={`toast show align-items-center text-bg-${a.tipo} border-0 shadow`} role="alert">
             <div className="d-flex">
               <div className="toast-body">
-                <i className={`fa-solid ${ICONOS[a.tipo]} me-2`} />
+                <i className={`fas ${ICONOS[a.tipo]} me-2`} />
                 {a.mensaje}
               </div>
               <button type="button" className="btn-close btn-close-white me-2 m-auto" aria-label="Cerrar" onClick={() => quitar(a.id)} />

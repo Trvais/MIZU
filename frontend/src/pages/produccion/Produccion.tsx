@@ -16,7 +16,7 @@ export function Produccion() {
       <Encabezado titulo="Órdenes de producción" icono="fa-industry" subtitulo="Lotes por presentación: planificada → en proceso → finalizada">
         <BotonExportar reporte="produccion" params={{ ...f, page: undefined }} />
         <Can permiso="produccion:crear">
-          <Link to="/produccion/nueva" className="btn btn-sm btn-primary"><i className="fa-solid fa-plus me-1" />Planificar lote</Link>
+          <Link to="/produccion/nueva" className="btn btn-sm btn-primary"><i className="fas fa-plus me-1" />Planificar lote</Link>
         </Can>
       </Encabezado>
       <div className="card shadow-sm">
@@ -81,7 +81,7 @@ function TablaRequerimientos({ productoId, cantidad }: { productoId: string; can
   return (
     <>
       <div className={`alert small py-2 ${data.alcanza ? 'alert-success' : 'alert-warning'}`}>
-        <i className={`fa-solid ${data.alcanza ? 'fa-circle-check' : 'fa-triangle-exclamation'} me-1`} />
+        <i className={`fas ${data.alcanza ? 'fa-circle-check' : 'fa-triangle-exclamation'} me-1`} />
         {data.alcanza ? 'Hay insumos suficientes para este lote.' : 'Faltan insumos: puede planificar, pero no podrá iniciar la orden hasta reponerlos.'}
         {isFetching && <span className="spinner-border spinner-border-sm ms-2" />}
       </div>
@@ -124,7 +124,7 @@ export function NuevaOrden() {
   return (
     <>
       <Encabezado titulo="Planificar lote de producción" icono="fa-industry">
-        <Link to="/produccion" className="btn btn-sm btn-light"><i className="fa-solid fa-arrow-left me-1" />Volver</Link>
+        <Link to="/produccion" className="btn btn-sm btn-light"><i className="fas fa-arrow-left me-1" />Volver</Link>
       </Encabezado>
       <form onSubmit={enviar} className="row g-3">
         <div className="col-lg-4">
@@ -145,7 +145,7 @@ export function NuevaOrden() {
               <label className="form-label small">Observaciones</label>
               <textarea className="form-control form-control-sm mb-3" rows={2} value={v.observaciones} onChange={(e) => setV({ ...v, observaciones: e.target.value })} />
               <div className="form-text mb-3">El número de lote se genera automáticamente (L-AAAAMMDD-NN). Planificar no mueve inventario.</div>
-              <button className="btn btn-primary w-100" disabled={crear.isPending}><i className="fa-solid fa-calendar-check me-1" />Planificar</button>
+              <button className="btn btn-primary w-100" disabled={crear.isPending}><i className="fas fa-calendar-check me-1" />Planificar</button>
             </div>
           </div>
         </div>
@@ -213,29 +213,29 @@ export function DetalleOrden() {
   return (
     <>
       <Encabezado titulo={`Lote ${o.lote}`} icono="fa-industry" subtitulo={`${o.producto.nombre} · ${o.producto.presentacion?.nombre ?? ''}`}>
-        <Link to="/produccion" className="btn btn-sm btn-light"><i className="fa-solid fa-arrow-left me-1" />Volver</Link>
+        <Link to="/produccion" className="btn btn-sm btn-light"><i className="fas fa-arrow-left me-1" />Volver</Link>
         {o.estado === 'PLANIFICADA' && puede('produccion:editar') && (
           <>
-            <button className="btn btn-sm btn-outline-primary" onClick={abrirEditar}><i className="fa-solid fa-pen me-1" />Editar</button>
-            <button className="btn btn-sm btn-warning" onClick={abrirIniciar}><i className="fa-solid fa-play me-1" />Iniciar producción</button>
+            <button className="btn btn-sm btn-outline-primary" onClick={abrirEditar}><i className="fas fa-pen me-1" />Editar</button>
+            <button className="btn btn-sm btn-warning" onClick={abrirIniciar}><i className="fas fa-play me-1" />Iniciar producción</button>
           </>
         )}
         {o.estado === 'EN_PROCESO' && puede('produccion:editar') && (
-          <button className="btn btn-sm btn-success" onClick={abrirFinalizar}><i className="fa-solid fa-flag-checkered me-1" />Finalizar lote</button>
+          <button className="btn btn-sm btn-success" onClick={abrirFinalizar}><i className="fas fa-flag-checkered me-1" />Finalizar lote</button>
         )}
         {o.estado !== 'CANCELADA' && puede('produccion:eliminar') && (
-          <button className="btn btn-sm btn-outline-danger" onClick={() => setModal('cancelar')}><i className="fa-solid fa-ban me-1" />{o.estado === 'FINALIZADA' ? 'Anular lote' : 'Cancelar'}</button>
+          <button className="btn btn-sm btn-outline-danger" onClick={() => setModal('cancelar')}><i className="fas fa-ban me-1" />{o.estado === 'FINALIZADA' ? 'Anular lote' : 'Cancelar'}</button>
         )}
       </Encabezado>
 
       {o.estado === 'CANCELADA' ? (
-        <div className="alert alert-secondary small"><i className="fa-solid fa-ban me-1" />Orden cancelada: {o.motivoCancelacion}</div>
+        <div className="alert alert-secondary small"><i className="fas fa-ban me-1" />Orden cancelada: {o.motivoCancelacion}</div>
       ) : (
         <div className="card shadow-sm mb-3">
           <div className="card-body d-flex justify-content-between flex-wrap gap-2">
             {PASOS.map((p, i) => (
               <div key={p} className={`flex-fill text-center ${i <= pasoActual ? 'text-primary fw-semibold' : 'text-secondary'}`}>
-                <i className={`fa-solid ${i < pasoActual ? 'fa-circle-check' : i === pasoActual ? 'fa-circle-dot' : 'fa-circle'} me-1`} />
+                <i className={`fas ${i < pasoActual ? 'fa-circle-check' : i === pasoActual ? 'fa-circle-dot' : 'fa-circle'} me-1`} />
                 {{ PLANIFICADA: 'Planificada', EN_PROCESO: 'En proceso (insumos descontados)', FINALIZADA: 'Finalizada (producto ingresado)' }[p]}
               </div>
             ))}
@@ -320,7 +320,7 @@ export function DetalleOrden() {
               <input type="date" className="form-control form-control-sm" max={hoy()} required value={fechaInicio} onChange={(e) => setFechaInicio(e.target.value)} />
             </div>
             <div className="col-sm-6 text-end">
-              <button className="btn btn-warning" disabled={iniciar.isPending}><i className="fa-solid fa-play me-1" />Iniciar y descontar insumos</button>
+              <button className="btn btn-warning" disabled={iniciar.isPending}><i className="fas fa-play me-1" />Iniciar y descontar insumos</button>
             </div>
           </div>
         </form>
@@ -335,7 +335,7 @@ export function DetalleOrden() {
           <input type="date" className="form-control form-control-sm mb-2" max={hoy()} required value={fin.fechaProduccion} onChange={(e) => setFin({ ...fin, fechaProduccion: e.target.value })} />
           <label className="form-label small">Observaciones</label>
           <textarea className="form-control form-control-sm mb-3" rows={2} value={fin.observaciones} onChange={(e) => setFin({ ...fin, observaciones: e.target.value })} />
-          <button className="btn btn-success w-100" disabled={finalizar.isPending}><i className="fa-solid fa-flag-checkered me-1" />Finalizar e ingresar al inventario</button>
+          <button className="btn btn-success w-100" disabled={finalizar.isPending}><i className="fas fa-flag-checkered me-1" />Finalizar e ingresar al inventario</button>
         </form>
       </Modal>
 

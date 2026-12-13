@@ -51,7 +51,7 @@ export function Clientes() {
       ]}
       acciones={(c) => (
         <Link className="btn btn-sm btn-link" title="Historial de compras" to={`/clientes/${c.id}`}>
-          <i className="fa-solid fa-clock-rotate-left" />
+          <i className="fas fa-clock-rotate-left" />
         </Link>
       )}
     />
@@ -84,7 +84,7 @@ export function Proveedores() {
       ]}
       acciones={(p) => (
         <Link className="btn btn-sm btn-link" title="Historial de entradas" to={`/proveedores/${p.id}`}>
-          <i className="fa-solid fa-clock-rotate-left" />
+          <i className="fas fa-clock-rotate-left" />
         </Link>
       )}
     />
@@ -115,7 +115,7 @@ export function HistorialTercero({ tipo }: { tipo: 'clientes' | 'proveedores' })
   return (
     <>
       <Encabezado titulo={nombre} icono={esCliente ? 'fa-user' : 'fa-truck-field'} subtitulo={esCliente ? 'Historial de compras del cliente' : 'Historial de entradas del proveedor'}>
-        <Link to={`/${tipo}`} className="btn btn-sm btn-light"><i className="fa-solid fa-arrow-left me-1" />Volver</Link>
+        <Link to={`/${tipo}`} className="btn btn-sm btn-light"><i className="fas fa-arrow-left me-1" />Volver</Link>
       </Encabezado>
       <div className="row g-3 mb-3">
         <div className="col-lg-4">

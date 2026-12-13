@@ -22,7 +22,7 @@ export function SelectorProducto({
 export function BotonQuitar({ onClick, deshabilitado }: { onClick: () => void; deshabilitado?: boolean }) {
   return (
     <button type="button" className="btn btn-sm btn-outline-danger" onClick={onClick} disabled={deshabilitado} title="Quitar línea">
-      <i className="fa-solid fa-xmark" />
+      <i className="fas fa-xmark" />
     </button>
   );
 }

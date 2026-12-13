@@ -55,7 +55,7 @@ export function Login() {
     <TarjetaAuth titulo="Iniciar sesión">
       {error && (
         <div className="alert alert-danger py-2 small">
-          <i className="fa-solid fa-circle-exclamation me-1" />
+          <i className="fas fa-circle-exclamation me-1" />
           {error}
         </div>
       )}
@@ -63,22 +63,22 @@ export function Login() {
         <div className="mb-3">
           <label className="form-label small" htmlFor="email">Correo electrónico</label>
           <div className="input-group">
-            <span className="input-group-text"><i className="fa-solid fa-envelope" /></span>
+            <span className="input-group-text"><i className="fas fa-envelope" /></span>
             <input id="email" type="email" className="form-control" autoComplete="username" required autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
         </div>
         <div className="mb-3">
           <label className="form-label small" htmlFor="password">Contraseña</label>
           <div className="input-group">
-            <span className="input-group-text"><i className="fa-solid fa-lock" /></span>
+            <span className="input-group-text"><i className="fas fa-lock" /></span>
             <input id="password" type={ver ? 'text' : 'password'} className="form-control" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
             <button type="button" className="btn btn-outline-secondary" onClick={() => setVer(!ver)} title={ver ? 'Ocultar' : 'Mostrar'}>
-              <i className={`fa-solid ${ver ? 'fa-eye-slash' : 'fa-eye'}`} />
+              <i className={`fas ${ver ? 'fa-eye-slash' : 'fa-eye'}`} />
             </button>
           </div>
         </div>
         <button className="btn btn-primary w-100" disabled={enviando}>
-          {enviando ? <span className="spinner-border spinner-border-sm me-2" /> : <i className="fa-solid fa-right-to-bracket me-2" />}
+          {enviando ? <span className="spinner-border spinner-border-sm me-2" /> : <i className="fas fa-right-to-bracket me-2" />}
           Ingresar
         </button>
       </form>

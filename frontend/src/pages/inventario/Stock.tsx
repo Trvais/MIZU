@@ -72,7 +72,7 @@ export function Stock() {
                     <td className="text-end">{fmtCosto(p.costoPromedio)}</td>
                     <td className="text-end">{fmtMoneda(p.valorInventario)}</td>
                     <td><Insignia valor={p.estadoStock ?? 'ok'} /></td>
-                    <td><Link to={`/stock/kardex/${p.id}`} className="btn btn-sm btn-link" title="Ver kardex"><i className="fa-solid fa-clock-rotate-left me-1" />Kardex</Link></td>
+                    <td><Link to={`/stock/kardex/${p.id}`} className="btn btn-sm btn-link" title="Ver kardex"><i className="fas fa-clock-rotate-left me-1" />Kardex</Link></td>
                   </tr>
                 ))}
               </tbody>
@@ -126,7 +126,7 @@ export function KardexProducto() {
   return (
     <>
       <Encabezado titulo={`Kardex · ${p.nombre}`} icono="fa-clock-rotate-left" subtitulo={`${p.codigo} · Unidad: ${p.unidad?.codigo} · Historial de movimientos en orden de registro`}>
-        <Link to="/stock" className="btn btn-sm btn-light"><i className="fa-solid fa-arrow-left me-1" />Stock</Link>
+        <Link to="/stock" className="btn btn-sm btn-light"><i className="fas fa-arrow-left me-1" />Stock</Link>
         <BotonExportar reporte="kardex" params={{ productoId: id, desde: f.desde, hasta: f.hasta }} />
       </Encabezado>
       <div className="row g-3 mb-3">

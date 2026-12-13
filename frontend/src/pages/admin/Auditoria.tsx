@@ -71,7 +71,7 @@ export function Auditoria() {
                     <td className="small">{a.entidad}{a.entidadId ? ` #${a.entidadId}` : ''}</td>
                     <td className="small">{a.descripcion}</td>
                     <td className="small text-secondary">{a.ip}</td>
-                    <td><button className="btn btn-sm btn-link" onClick={() => setVerId(a.id)} title="Ver detalle"><i className="fa-solid fa-magnifying-glass-plus" /></button></td>
+                    <td><button className="btn btn-sm btn-link" onClick={() => setVerId(a.id)} title="Ver detalle"><i className="fas fa-magnifying-glass-plus" /></button></td>
                   </tr>
                 ))}
               </tbody>

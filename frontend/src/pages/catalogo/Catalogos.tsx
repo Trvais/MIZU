@@ -22,7 +22,7 @@ export function Catalogos() {
         {PESTANAS.map((p) => (
           <li className="nav-item" key={p.clave}>
             <button className={`nav-link ${pestana === p.clave ? 'active' : ''}`} onClick={() => setPestana(p.clave)}>
-              <i className={`fa-solid ${p.icono} me-1`} />
+              <i className={`fas ${p.icono} me-1`} />
               {p.texto}
             </button>
           </li>

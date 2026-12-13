@@ -2,6 +2,7 @@ import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import { descargar } from '../api/cliente';
 import { useAuth } from '../auth/AuthContext';
 import { useToast } from './Toasts';
+import { MenuDesplegable } from './MenuDesplegable';
 import { COLOR_ESTADO, etiqueta, hoy, sumarDias } from '../utils/formato';
 
 export function Cargando({ pantallaCompleta, texto = 'Cargando...' }: { pantallaCompleta?: boolean; texto?: string }) {
@@ -18,7 +19,7 @@ export function Encabezado({ titulo, icono, subtitulo, children }: { titulo: str
     <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
       <div>
         <h1 className="h4 mb-0">
-          <i className={`fa-solid ${icono} text-primary me-2`} />
+          <i className={`fas ${icono} text-primary me-2`} />
           {titulo}
         </h1>
         {subtitulo && <div className="text-secondary small">{subtitulo}</div>}
@@ -41,19 +42,19 @@ export function Paginacion({
       <span className="text-secondary">{total} registro(s)</span>
       <div className="btn-group btn-group-sm">
         <button className="btn btn-outline-secondary" disabled={pagina <= 1} onClick={() => onCambiar(1)} title="Primera">
-          <i className="fa-solid fa-angles-left" />
+          <i className="fas fa-angles-left" />
         </button>
         <button className="btn btn-outline-secondary" disabled={pagina <= 1} onClick={() => onCambiar(pagina - 1)} title="Anterior">
-          <i className="fa-solid fa-angle-left" />
+          <i className="fas fa-angle-left" />
         </button>
         <span className="btn btn-outline-secondary disabled">
           {pagina} / {totalPaginas}
         </span>
         <button className="btn btn-outline-secondary" disabled={pagina >= totalPaginas} onClick={() => onCambiar(pagina + 1)} title="Siguiente">
-          <i className="fa-solid fa-angle-right" />
+          <i className="fas fa-angle-right" />
         </button>
         <button className="btn btn-outline-secondary" disabled={pagina >= totalPaginas} onClick={() => onCambiar(totalPaginas)} title="Última">
-          <i className="fa-solid fa-angles-right" />
+          <i className="fas fa-angles-right" />
         </button>
       </div>
     </div>
@@ -71,7 +72,7 @@ export function Buscador({ valor, onCambiar, placeholder = 'Buscar...' }: { valo
   return (
     <div className="input-group input-group-sm" style={{ maxWidth: 320 }}>
       <span className="input-group-text">
-        <i className="fa-solid fa-magnifying-glass" />
+        <i className="fas fa-magnifying-glass" />
       </span>
       <input className="form-control" value={texto} placeholder={placeholder} onChange={(e) => setTexto(e.target.value)} />
     </div>
@@ -169,27 +170,19 @@ export function FiltroFechas({ desde, hasta, onCambiar }: { desde: string; hasta
         <span className="input-group-text">Hasta</span>
         <input type="date" className="form-control" value={hasta} min={desde || undefined} onChange={(e) => onCambiar(desde, e.target.value)} />
       </div>
-      <div className="dropdown">
-        <button className="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" type="button">
-          <i className="fa-regular fa-calendar me-1" />
-          Rango
-        </button>
-        <ul className="dropdown-menu">
-          {atajos.map(([t, d, hh]) => (
-            <li key={t}>
-              <button className="dropdown-item" type="button" onClick={() => onCambiar(d, hh)}>
-                {t}
-              </button>
-            </li>
-          ))}
-          <li><hr className="dropdown-divider" /></li>
-          <li>
-            <button className="dropdown-item" type="button" onClick={() => onCambiar('', '')}>
-              Todas las fechas
-            </button>
-          </li>
-        </ul>
-      </div>
+      <MenuDesplegable
+        etiqueta="Rango de fechas"
+        boton={<><i className="far fa-calendar me-1" />Rango</>}
+        opciones={[
+          ...atajos.map(([t, d, hh]) => ({
+            texto: t,
+            icono: 'fa-calendar-day',
+            activo: desde === d && hasta === hh,
+            onClick: () => onCambiar(d, hh),
+          })),
+          { texto: 'Todas las fechas', icono: 'fa-infinity', activo: !desde && !hasta, onClick: () => onCambiar('', ''), separadorAntes: true },
+        ]}
+      />
     </div>
   );
 }
@@ -212,33 +205,24 @@ export function BotonExportar({ reporte, params = {} }: { reporte: string; param
     }
   };
   return (
-    <div className="dropdown">
-      <button className="btn btn-sm btn-outline-success dropdown-toggle" data-bs-toggle="dropdown" disabled={ocupado} type="button">
-        {ocupado ? <span className="spinner-border spinner-border-sm me-1" /> : <i className="fa-solid fa-file-export me-1" />}
-        Exportar
-      </button>
-      <ul className="dropdown-menu dropdown-menu-end">
-        <li>
-          <button className="dropdown-item" type="button" onClick={() => exportar('xlsx')}>
-            <i className="fa-solid fa-file-excel text-success me-2" />
-            Excel (.xlsx)
-          </button>
-        </li>
-        <li>
-          <button className="dropdown-item" type="button" onClick={() => exportar('pdf')}>
-            <i className="fa-solid fa-file-pdf text-danger me-2" />
-            PDF
-          </button>
-        </li>
-      </ul>
-    </div>
+    <MenuDesplegable
+      claseBoton="btn btn-sm btn-outline-success dropdown-toggle"
+      etiqueta="Exportar reporte"
+      deshabilitado={ocupado}
+      alinearFin
+      boton={<>{ocupado ? <span className="spinner-border spinner-border-sm me-1" /> : <i className="fas fa-file-export me-1" />}Exportar</>}
+      opciones={[
+        { texto: 'Excel (.xlsx)', icono: 'fa-file-excel text-success', onClick: () => exportar('xlsx') },
+        { texto: 'PDF', icono: 'fa-file-pdf text-danger', onClick: () => exportar('pdf') },
+      ]}
+    />
   );
 }
 
 export function Vacio({ texto = 'No hay registros para mostrar.', icono = 'fa-inbox' }: { texto?: string; icono?: string }) {
   return (
     <div className="text-center text-secondary py-5">
-      <i className={`fa-solid ${icono} fa-2x mb-2 opacity-50`} />
+      <i className={`fas ${icono} fa-2x mb-2 opacity-50`} />
       <div>{texto}</div>
     </div>
   );

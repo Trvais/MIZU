@@ -29,7 +29,7 @@ export function Salidas({ modo }: { modo: ModoSalida }) {
       <Encabezado titulo={info.titulo} icono={info.icono} subtitulo={info.subtitulo}>
         <BotonExportar reporte="salidas" params={{ ...params, page: undefined, pageSize: undefined }} />
         {puede(`${modo}:crear`) && (
-          <Link to={`${info.ruta}/nueva`} className="btn btn-sm btn-primary"><i className="fa-solid fa-plus me-1" />{modo === 'ventas' ? 'Nueva venta' : 'Nueva merma / ajuste'}</Link>
+          <Link to={`${info.ruta}/nueva`} className="btn btn-sm btn-primary"><i className="fas fa-plus me-1" />{modo === 'ventas' ? 'Nueva venta' : 'Nueva merma / ajuste'}</Link>
         )}
       </Encabezado>
       <div className="card shadow-sm">
@@ -137,7 +137,7 @@ export function NuevaSalida({ modo }: { modo: ModoSalida }) {
   return (
     <>
       <Encabezado titulo={esVenta ? 'Nueva venta / despacho' : 'Nueva merma o ajuste'} icono={info.icono}>
-        <Link to={info.ruta} className="btn btn-sm btn-light"><i className="fa-solid fa-arrow-left me-1" />Volver</Link>
+        <Link to={info.ruta} className="btn btn-sm btn-light"><i className="fas fa-arrow-left me-1" />Volver</Link>
       </Encabezado>
       <form onSubmit={enviar}>
         <div className="card shadow-sm mb-3">
@@ -225,7 +225,7 @@ export function NuevaSalida({ modo }: { modo: ModoSalida }) {
                 <tr>
                   <td colSpan={esVenta ? 4 : 2}>
                     <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => setLineas([...lineas, { productoId: '', cantidad: '', precioUnitario: '', ivaPorcentaje: '' }])}>
-                      <i className="fa-solid fa-plus me-1" />Agregar producto
+                      <i className="fas fa-plus me-1" />Agregar producto
                     </button>
                   </td>
                   {esVenta && <><td className="text-end fw-semibold">{fmtMoneda(totales.sub)}</td><td className="text-end fw-semibold">{fmtMoneda(totales.iva)}</td><td className="text-end fw-bold">{fmtMoneda(totales.total)}</td></>}
@@ -238,7 +238,7 @@ export function NuevaSalida({ modo }: { modo: ModoSalida }) {
         <div className="text-end">
           <button className="btn btn-primary" disabled={guardar.isPending}>
             {guardar.isPending && <span className="spinner-border spinner-border-sm me-1" />}
-            <i className="fa-solid fa-floppy-disk me-1" />Registrar {esVenta ? 'venta' : 'salida'}
+            <i className="fas fa-floppy-disk me-1" />Registrar {esVenta ? 'venta' : 'salida'}
           </button>
         </div>
       </form>
@@ -259,13 +259,13 @@ export function DetalleSalida({ modo }: { modo: ModoSalida }) {
   return (
     <>
       <Encabezado titulo={`${etiqueta(s.tipo)} ${s.numero}`} icono={info.icono}>
-        <Link to={info.ruta} className="btn btn-sm btn-light"><i className="fa-solid fa-arrow-left me-1" />Volver</Link>
-        <button className="btn btn-sm btn-outline-secondary" onClick={() => window.print()}><i className="fa-solid fa-print me-1" />Imprimir</button>
+        <Link to={info.ruta} className="btn btn-sm btn-light"><i className="fas fa-arrow-left me-1" />Volver</Link>
+        <button className="btn btn-sm btn-outline-secondary" onClick={() => window.print()}><i className="fas fa-print me-1" />Imprimir</button>
         {s.estado === 'ACTIVA' && puede(`${modo}:eliminar`) && (
-          <button className="btn btn-sm btn-outline-danger" onClick={() => setAnular(true)}><i className="fa-solid fa-ban me-1" />Anular</button>
+          <button className="btn btn-sm btn-outline-danger" onClick={() => setAnular(true)}><i className="fas fa-ban me-1" />Anular</button>
         )}
       </Encabezado>
-      {s.estado === 'ANULADA' && <div className="alert alert-secondary small"><i className="fa-solid fa-ban me-1" />Anulada el {fmtFechaHora(s.anuladaEn)}: {s.motivoAnulacion}</div>}
+      {s.estado === 'ANULADA' && <div className="alert alert-secondary small"><i className="fas fa-ban me-1" />Anulada el {fmtFechaHora(s.anuladaEn)}: {s.motivoAnulacion}</div>}
       <div className="card shadow-sm mb-3">
         <div className="card-body row">
           <div className="col-sm-6 col-lg-3"><Dato etiqueta="Fecha">{fmtFecha(s.fecha)}</Dato></div>

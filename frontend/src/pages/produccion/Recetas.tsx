@@ -38,7 +38,7 @@ export function Recetas() {
                     <td className="text-end">{r.tieneReceta ? r.items : <span className="badge text-bg-warning">Sin receta</span>}</td>
                     <td className="text-end">{r.tieneReceta ? `${fmtMoneda(r.costoEstimadoUnitario)} / ${r.unidad}` : '—'}</td>
                     <td className="small">{fmtFechaHora(r.actualizada)}</td>
-                    <td className="text-end"><Link to={`/recetas/${r.id}`} className="btn btn-sm btn-outline-primary"><i className="fa-solid fa-pen-to-square me-1" />{r.tieneReceta ? 'Ver / editar' : 'Configurar'}</Link></td>
+                    <td className="text-end"><Link to={`/recetas/${r.id}`} className="btn btn-sm btn-outline-primary"><i className="fas fa-pen-to-square me-1" />{r.tieneReceta ? 'Ver / editar' : 'Configurar'}</Link></td>
                   </tr>
                 ))}
               </tbody>
@@ -86,7 +86,7 @@ export function EditarReceta() {
   return (
     <>
       <Encabezado titulo={`Receta · ${data.producto.nombre}`} icono="fa-list-check" subtitulo={`Cantidades de insumo por cada ${data.producto.unidad.codigo} producida`}>
-        <Link to="/recetas" className="btn btn-sm btn-light"><i className="fa-solid fa-arrow-left me-1" />Volver</Link>
+        <Link to="/recetas" className="btn btn-sm btn-light"><i className="fas fa-arrow-left me-1" />Volver</Link>
       </Encabezado>
       <form onSubmit={enviar}>
         <div className="card shadow-sm mb-3">
@@ -117,7 +117,7 @@ export function EditarReceta() {
                   <td colSpan={3}>
                     {editable && (
                       <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => setItems([...items, { insumoId: '', cantidad: '' }])}>
-                        <i className="fa-solid fa-plus me-1" />Agregar insumo
+                        <i className="fas fa-plus me-1" />Agregar insumo
                       </button>
                     )}
                   </td>
@@ -134,7 +134,7 @@ export function EditarReceta() {
         </div>
         {editable && (
           <div className="text-end">
-            <button className="btn btn-primary" disabled={guardar.isPending}><i className="fa-solid fa-floppy-disk me-1" />Guardar receta</button>
+            <button className="btn btn-primary" disabled={guardar.isPending}><i className="fas fa-floppy-disk me-1" />Guardar receta</button>
           </div>
         )}
       </form>

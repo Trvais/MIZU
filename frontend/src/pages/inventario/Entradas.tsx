@@ -17,7 +17,7 @@ export function Entradas() {
       <Encabezado titulo="Entradas de inventario" icono="fa-truck-ramp-box" subtitulo="Compras a proveedores y ajustes positivos">
         <BotonExportar reporte="entradas" params={{ ...f, page: undefined }} />
         <Can permiso="entradas:crear">
-          <Link to="/entradas/nueva" className="btn btn-sm btn-primary"><i className="fa-solid fa-plus me-1" />Nueva entrada</Link>
+          <Link to="/entradas/nueva" className="btn btn-sm btn-primary"><i className="fas fa-plus me-1" />Nueva entrada</Link>
         </Can>
       </Encabezado>
       <div className="card shadow-sm">
@@ -105,7 +105,7 @@ export function NuevaEntrada() {
   return (
     <>
       <Encabezado titulo="Nueva entrada" icono="fa-truck-ramp-box">
-        <Link to="/entradas" className="btn btn-sm btn-light"><i className="fa-solid fa-arrow-left me-1" />Volver</Link>
+        <Link to="/entradas" className="btn btn-sm btn-light"><i className="fas fa-arrow-left me-1" />Volver</Link>
       </Encabezado>
       <form onSubmit={enviar}>
         <div className="card shadow-sm mb-3">
@@ -113,9 +113,9 @@ export function NuevaEntrada() {
             <div className="col-12">
               <div className="btn-group" role="group">
                 <input type="radio" className="btn-check" id="t-compra" checked={tipo === 'COMPRA'} onChange={() => setTipo('COMPRA')} />
-                <label className="btn btn-outline-primary btn-sm" htmlFor="t-compra"><i className="fa-solid fa-cart-flatbed me-1" />Compra a proveedor</label>
+                <label className="btn btn-outline-primary btn-sm" htmlFor="t-compra"><i className="fas fa-cart-flatbed me-1" />Compra a proveedor</label>
                 <input type="radio" className="btn-check" id="t-ajuste" checked={tipo === 'AJUSTE_POSITIVO'} onChange={() => setTipo('AJUSTE_POSITIVO')} />
-                <label className="btn btn-outline-primary btn-sm" htmlFor="t-ajuste"><i className="fa-solid fa-plus-minus me-1" />Ajuste positivo</label>
+                <label className="btn btn-outline-primary btn-sm" htmlFor="t-ajuste"><i className="fas fa-plus-minus me-1" />Ajuste positivo</label>
               </div>
             </div>
             {tipo === 'COMPRA' ? (
@@ -171,7 +171,7 @@ export function NuevaEntrada() {
                 <tr>
                   <td colSpan={3}>
                     <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => setLineas([...lineas, { productoId: '', cantidad: '', costoUnitario: '' }])}>
-                      <i className="fa-solid fa-plus me-1" />Agregar producto
+                      <i className="fas fa-plus me-1" />Agregar producto
                     </button>
                   </td>
                   <td className="text-end fw-bold">{fmtMoneda(total)}</td>
@@ -184,7 +184,7 @@ export function NuevaEntrada() {
         <div className="text-end">
           <button className="btn btn-primary" disabled={guardar.isPending}>
             {guardar.isPending && <span className="spinner-border spinner-border-sm me-1" />}
-            <i className="fa-solid fa-floppy-disk me-1" />Registrar entrada
+            <i className="fas fa-floppy-disk me-1" />Registrar entrada
           </button>
         </div>
       </form>
@@ -203,14 +203,14 @@ export function DetalleEntrada() {
   return (
     <>
       <Encabezado titulo={`Entrada ${e.numero}`} icono="fa-truck-ramp-box" subtitulo={etiqueta(e.tipo)}>
-        <Link to="/entradas" className="btn btn-sm btn-light"><i className="fa-solid fa-arrow-left me-1" />Volver</Link>
-        <button className="btn btn-sm btn-outline-secondary" onClick={() => window.print()}><i className="fa-solid fa-print me-1" />Imprimir</button>
+        <Link to="/entradas" className="btn btn-sm btn-light"><i className="fas fa-arrow-left me-1" />Volver</Link>
+        <button className="btn btn-sm btn-outline-secondary" onClick={() => window.print()}><i className="fas fa-print me-1" />Imprimir</button>
         {e.estado === 'ACTIVA' && puede('entradas:eliminar') && (
-          <button className="btn btn-sm btn-outline-danger" onClick={() => setAnular(true)}><i className="fa-solid fa-ban me-1" />Anular</button>
+          <button className="btn btn-sm btn-outline-danger" onClick={() => setAnular(true)}><i className="fas fa-ban me-1" />Anular</button>
         )}
       </Encabezado>
       {e.estado === 'ANULADA' && (
-        <div className="alert alert-secondary small"><i className="fa-solid fa-ban me-1" />Anulada el {fmtFechaHora(e.anuladaEn)}: {e.motivoAnulacion}</div>
+        <div className="alert alert-secondary small"><i className="fas fa-ban me-1" />Anulada el {fmtFechaHora(e.anuladaEn)}: {e.motivoAnulacion}</div>
       )}
       <div className="card shadow-sm mb-3">
         <div className="card-body row">

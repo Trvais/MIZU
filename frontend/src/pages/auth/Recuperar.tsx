@@ -57,7 +57,7 @@ export function OlvidePassword() {
         </form>
       )}
       <div className="text-center mt-3">
-        <Link to="/login" className="small"><i className="fa-solid fa-arrow-left me-1" />Volver al inicio de sesión</Link>
+        <Link to="/login" className="small"><i className="fas fa-arrow-left me-1" />Volver al inicio de sesión</Link>
       </div>
     </TarjetaAuth>
   );
@@ -135,7 +135,7 @@ export function CambiarPassword() {
     <TarjetaAuth titulo="Cambiar contraseña">
       {obligatorio && (
         <div className="alert alert-warning small">
-          <i className="fa-solid fa-shield-halved me-1" />
+          <i className="fas fa-shield-halved me-1" />
           Por seguridad debe cambiar la contraseña asignada antes de continuar.
         </div>
       )}
@@ -157,7 +157,7 @@ export function CambiarPassword() {
         {obligatorio ? (
           <button className="btn btn-link btn-sm" onClick={() => cerrarSesion().then(() => navegar('/login'))}>Cerrar sesión</button>
         ) : (
-          <Link to="/" className="small"><i className="fa-solid fa-arrow-left me-1" />Volver</Link>
+          <Link to="/" className="small"><i className="fas fa-arrow-left me-1" />Volver</Link>
         )}
       </div>
     </TarjetaAuth>

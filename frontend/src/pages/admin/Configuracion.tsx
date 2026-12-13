@@ -33,7 +33,7 @@ export function Configuracion() {
       <form onSubmit={enviar} className="row g-3">
         <div className="col-lg-7">
           <div className="card shadow-sm">
-            <div className="card-header bg-body fw-semibold"><i className="fa-solid fa-building me-2" />Empresa</div>
+            <div className="card-header bg-body fw-semibold"><i className="fas fa-building me-2" />Empresa</div>
             <div className="card-body row g-3">
               {texto('nombreEmpresa', 'Nombre / razón social', 8)}
               {texto('nit', 'NIT', 4)}
@@ -46,7 +46,7 @@ export function Configuracion() {
         </div>
         <div className="col-lg-5">
           <div className="card shadow-sm">
-            <div className="card-header bg-body fw-semibold"><i className="fa-solid fa-percent me-2" />IVA</div>
+            <div className="card-header bg-body fw-semibold"><i className="fas fa-percent me-2" />IVA</div>
             <div className="card-body">
               <div className="form-check form-switch mb-3">
                 <input id="iva" className="form-check-input" type="checkbox" checked={v.ivaHabilitado} disabled={!editable} onChange={(e) => set('ivaHabilitado', e.target.checked)} />
@@ -63,7 +63,7 @@ export function Configuracion() {
         </div>
         {editable && (
           <div className="col-12 text-end">
-            <button className="btn btn-primary" disabled={guardar.isPending}><i className="fa-solid fa-floppy-disk me-1" />Guardar</button>
+            <button className="btn btn-primary" disabled={guardar.isPending}><i className="fas fa-floppy-disk me-1" />Guardar</button>
           </div>
         )}
       </form>

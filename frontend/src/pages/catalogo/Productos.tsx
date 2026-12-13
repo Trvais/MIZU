@@ -79,12 +79,12 @@ export function Productos() {
         <>
           {puede('stock:ver') && (
             <Link className="btn btn-sm btn-link" title="Kardex" to={`/stock/kardex/${p.id}`}>
-              <i className="fa-solid fa-clock-rotate-left" />
+              <i className="fas fa-clock-rotate-left" />
             </Link>
           )}
           {p.tipo === 'PRODUCTO_TERMINADO' && puede('recetas:ver') && (
             <Link className={`btn btn-sm btn-link ${p.receta?._count.items ? '' : 'text-warning'}`} title={p.receta?._count.items ? 'Receta' : 'Sin receta'} to={`/recetas/${p.id}`}>
-              <i className="fa-solid fa-list-check" />
+              <i className="fas fa-list-check" />
             </Link>
           )}
         </>
