@@ -1,5 +1,7 @@
 # MIZU · Inventario y producción de agua embotellada
 
+[![CI](https://github.com/Trvais/MIZU/actions/workflows/ci.yml/badge.svg)](https://github.com/Trvais/MIZU/actions/workflows/ci.yml)
+
 Sistema web para controlar el inventario y la producción de una empresa de agua embotellada
 con presentaciones configurables (botella 600 ml, 1.5 L, garrafón 20 L, etc.).
 
@@ -73,6 +75,12 @@ Elimínelos o desactívelos antes de usar el sistema en producción.
 | `npm run db:seed` | Carga datos base (+ ejemplo si no hay productos). `npm run -w backend db:seed -- --sin-demo` solo datos base |
 | `npm run db:reset` | **Borra toda la base** y la recrea con datos de ejemplo (solo desarrollo) |
 | `npm run -w backend db:studio` | Abre Prisma Studio para explorar la base |
+
+### Integración continua
+
+`.github/workflows/ci.yml` se ejecuta en cada push a `main`, en cada pull request y manualmente
+(pestaña *Actions → CI → Run workflow*). Levanta PostgreSQL 16 como servicio y ejecuta:
+verificación de tipos de backend y frontend, las pruebas del backend y el build de producción.
 
 ## 5. Módulos
 

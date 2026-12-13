@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    name: Tipos, pruebas del backend y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: mizu
+          POSTGRES_PASSWORD: mizu
+          POSTGRES_DB: mizu_test
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U mizu -d mizu_test"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+
+    env:
+      # Las pruebas aplican las migraciones a esta base y crean sus propios datos
+      DATABASE_URL_TEST: postgresql://mizu:mizu@localhost:5434/mizu_test?schema=public
+      TZ: America/Bogota
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Verificar tipos (backend y frontend)
+        run: npm run typecheck
+
+      - name: Pruebas del backend
+        run: npm run -w backend test
+
+      - name: Build de producción
+        run: npm run build
