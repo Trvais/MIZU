@@ -1,0 +1,133 @@
+:root {
+  --mizu-azul: #0b5394;
+  --mizu-azul-oscuro: #08365f;
+  --mizu-sidebar: 250px;
+  --bs-primary: #0b5394;
+  --bs-primary-rgb: 11, 83, 148;
+  --bs-link-color: #0b5394;
+  --bs-link-color-rgb: 11, 83, 148;
+}
+
+body {
+  background: #f3f6fa;
+  font-size: 0.925rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--mizu-azul);
+  --bs-btn-border-color: var(--mizu-azul);
+  --bs-btn-hover-bg: var(--mizu-azul-oscuro);
+  --bs-btn-hover-border-color: var(--mizu-azul-oscuro);
+  --bs-btn-active-bg: var(--mizu-azul-oscuro);
+  --bs-btn-disabled-bg: var(--mizu-azul);
+  --bs-btn-disabled-border-color: var(--mizu-azul);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--mizu-azul);
+  --bs-btn-border-color: var(--mizu-azul);
+  --bs-btn-hover-bg: var(--mizu-azul);
+  --bs-btn-hover-border-color: var(--mizu-azul);
+  --bs-btn-active-bg: var(--mizu-azul);
+}
+.text-primary { color: var(--mizu-azul) !important; }
+.text-bg-primary { background-color: var(--mizu-azul) !important; }
+
+/* --- Estructura --- */
+.mizu-app { min-height: 100vh; }
+
+.mizu-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--mizu-sidebar);
+  background: linear-gradient(180deg, var(--mizu-azul-oscuro) 0%, #0a2540 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  z-index: 1040;
+  transition: transform 0.2s ease;
+}
+.mizu-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.mizu-nav {
+  overflow-y: auto;
+  padding: 0.75rem 0.6rem 1.5rem;
+  flex: 1;
+}
+.mizu-grupo {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+  padding: 0.6rem 0.75rem 0.25rem;
+}
+.mizu-link {
+  display: flex;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  margin-bottom: 2px;
+}
+.mizu-link:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.mizu-link.active { background: rgba(124, 196, 255, 0.22); color: #fff; font-weight: 600; }
+
+.mizu-principal { margin-left: var(--mizu-sidebar); min-height: 100vh; display: flex; flex-direction: column; }
+.mizu-navbar { height: 60px; }
+.mizu-contenido { padding: 1.25rem; flex: 1; }
+
+.mizu-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--mizu-azul);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.mizu-velo { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 1035; }
+
+@media (max-width: 991.98px) {
+  .mizu-sidebar { transform: translateX(-100%); }
+  .mizu-sidebar.abierto { transform: translateX(0); box-shadow: 0 0 30px rgba(0, 0, 0, 0.35); }
+  .mizu-principal { margin-left: 0; }
+  .mizu-contenido { padding: 0.9rem; }
+}
+
+/* --- Componentes --- */
+.card { border: 0; border-radius: 0.75rem; }
+.card-header:first-child { border-radius: 0.75rem 0.75rem 0 0; }
+.table > :not(caption) > * > * { padding: 0.5rem 0.6rem; }
+.table thead th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; color: #5b6777; font-weight: 600; white-space: nowrap; }
+
+.kpi { border-radius: 0.75rem; padding: 1rem 1.1rem; height: 100%; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06); }
+.kpi .kpi-icono { width: 42px; height: 42px; border-radius: 0.6rem; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.kpi .kpi-valor { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.kpi .kpi-titulo { font-size: 0.78rem; color: #6b7685; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.login-fondo {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #1f6fb8 0%, var(--mizu-azul-oscuro) 45%, #071b30 100%);
+}
+.login-tarjeta { max-width: 410px; width: 100%; border-radius: 1rem; }
+
+.matriz-permisos th, .matriz-permisos td { text-align: center; vertical-align: middle; }
+.matriz-permisos td:first-child, .matriz-permisos th:first-child { text-align: left; }
+
+.lineas-documento .form-control, .lineas-documento .form-select { min-width: 90px; }
+
+@media print {
+  .mizu-sidebar, .mizu-navbar, .no-imprimir { display: none !important; }
+  .mizu-principal { margin-left: 0; }
+}

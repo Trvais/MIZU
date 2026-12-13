@@ -1,0 +1,504 @@
+// MIZU - Modelo de datos
+// Cantidades: Decimal(14,3) · Dinero: Decimal(14,2) · Costos unitarios: Decimal(14,4)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enumeraciones
+// ---------------------------------------------------------------------------
+
+enum TipoProducto {
+  PRODUCTO_TERMINADO
+  INSUMO
+}
+
+enum TipoEntrada {
+  COMPRA
+  AJUSTE_POSITIVO
+}
+
+enum TipoSalida {
+  VENTA
+  MERMA
+  AJUSTE_NEGATIVO
+}
+
+enum EstadoDocumento {
+  ACTIVA
+  ANULADA
+}
+
+enum EstadoProduccion {
+  PLANIFICADA
+  EN_PROCESO
+  FINALIZADA
+  CANCELADA
+}
+
+enum TipoMovimiento {
+  COMPRA
+  AJUSTE_POSITIVO
+  VENTA
+  MERMA
+  AJUSTE_NEGATIVO
+  CONSUMO_PRODUCCION
+  INGRESO_PRODUCCION
+  ANULACION
+}
+
+// ---------------------------------------------------------------------------
+// Seguridad
+// ---------------------------------------------------------------------------
+
+model Usuario {
+  id                  Int       @id @default(autoincrement())
+  nombre              String
+  email               String    @unique
+  passwordHash        String
+  activo              Boolean   @default(true)
+  debeCambiarPassword Boolean   @default(false)
+  rolId               Int
+  ultimoAcceso        DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  rol                 Rol                 @relation(fields: [rolId], references: [id])
+  refreshTokens       RefreshToken[]
+  tokensRecuperacion  TokenRecuperacion[]
+  entradas            Entrada[]
+  salidas             Salida[]
+  ordenesProduccion   OrdenProduccion[]
+  movimientos         MovimientoInventario[]
+  auditorias          Auditoria[]
+
+  @@map("usuarios")
+}
+
+model Rol {
+  id          Int      @id @default(autoincrement())
+  nombre      String   @unique
+  descripcion String?
+  esSistema   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  permisos RolPermiso[]
+  usuarios Usuario[]
+
+  @@map("roles")
+}
+
+model Permiso {
+  id          Int    @id @default(autoincrement())
+  modulo      String
+  accion      String
+  descripcion String?
+
+  roles RolPermiso[]
+
+  @@unique([modulo, accion])
+  @@map("permisos")
+}
+
+model RolPermiso {
+  rolId     Int
+  permisoId Int
+
+  rol     Rol     @relation(fields: [rolId], references: [id], onDelete: Cascade)
+  permiso Permiso @relation(fields: [permisoId], references: [id], onDelete: Cascade)
+
+  @@id([rolId, permisoId])
+  @@map("roles_permisos")
+}
+
+model RefreshToken {
+  id         Int       @id @default(autoincrement())
+  tokenHash  String    @unique
+  usuarioId  Int
+  expiraEn   DateTime
+  revocadoEn DateTime?
+  createdAt  DateTime  @default(now())
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+  @@map("refresh_tokens")
+}
+
+model TokenRecuperacion {
+  id        Int       @id @default(autoincrement())
+  tokenHash String    @unique
+  usuarioId Int
+  expiraEn  DateTime
+  usadoEn   DateTime?
+  createdAt DateTime  @default(now())
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@map("tokens_recuperacion")
+}
+
+// ---------------------------------------------------------------------------
+// Configuración general (fila única id = 1)
+// ---------------------------------------------------------------------------
+
+model Configuracion {
+  id            Int      @id @default(1)
+  nombreEmpresa String   @default("MIZU Agua Embotellada")
+  nit           String?
+  direccion     String?
+  telefono      String?
+  email         String?
+  ciudad        String?
+  ivaHabilitado Boolean  @default(true)
+  ivaPorDefecto Decimal  @default(19) @db.Decimal(5, 2)
+  updatedAt     DateTime @updatedAt
+
+  @@map("configuracion")
+}
+
+model Consecutivo {
+  clave String @id
+  valor Int    @default(0)
+
+  @@map("consecutivos")
+}
+
+// ---------------------------------------------------------------------------
+// Catálogos
+// ---------------------------------------------------------------------------
+
+model Unidad {
+  id     Int     @id @default(autoincrement())
+  codigo String  @unique
+  nombre String
+  activo Boolean @default(true)
+
+  productos Producto[]
+
+  @@map("unidades")
+}
+
+model Categoria {
+  id          Int     @id @default(autoincrement())
+  nombre      String  @unique
+  descripcion String?
+  activo      Boolean @default(true)
+
+  productos Producto[]
+
+  @@map("categorias")
+}
+
+model Presentacion {
+  id              Int      @id @default(autoincrement())
+  nombre          String   @unique
+  capacidad       Decimal  @db.Decimal(10, 3)
+  unidadCapacidad String   @default("ml")
+  descripcion     String?
+  activo          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  productos Producto[]
+
+  @@map("presentaciones")
+}
+
+model Producto {
+  id             Int          @id @default(autoincrement())
+  codigo         String       @unique
+  nombre         String
+  descripcion    String?
+  tipo           TipoProducto
+  categoriaId    Int?
+  unidadId       Int
+  presentacionId Int?
+  stockMinimo    Decimal      @default(0) @db.Decimal(14, 3)
+  stockActual    Decimal      @default(0) @db.Decimal(14, 3)
+  costoPromedio  Decimal      @default(0) @db.Decimal(14, 4)
+  precioVenta    Decimal      @default(0) @db.Decimal(14, 2)
+  /// Tarifa de IVA propia; si es null se usa la tarifa por defecto de la configuración
+  ivaPorcentaje  Decimal?     @db.Decimal(5, 2)
+  activo         Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  categoria    Categoria?    @relation(fields: [categoriaId], references: [id])
+  unidad       Unidad        @relation(fields: [unidadId], references: [id])
+  presentacion Presentacion? @relation(fields: [presentacionId], references: [id])
+
+  receta              Receta?
+  usadoEnRecetas      RecetaItem[]
+  entradaDetalles     EntradaDetalle[]
+  salidaDetalles      SalidaDetalle[]
+  ordenesProduccion   OrdenProduccion[]
+  consumosProduccion  ConsumoProduccion[]
+  movimientos         MovimientoInventario[]
+
+  @@index([tipo])
+  @@map("productos")
+}
+
+model Receta {
+  id         Int      @id @default(autoincrement())
+  productoId Int      @unique
+  notas      String?
+  updatedAt  DateTime @updatedAt
+
+  producto Producto     @relation(fields: [productoId], references: [id], onDelete: Cascade)
+  items    RecetaItem[]
+
+  @@map("recetas")
+}
+
+model RecetaItem {
+  id       Int     @id @default(autoincrement())
+  recetaId Int
+  insumoId Int
+  /// Cantidad de insumo por cada unidad de producto terminado
+  cantidad Decimal @db.Decimal(14, 4)
+
+  receta Receta   @relation(fields: [recetaId], references: [id], onDelete: Cascade)
+  insumo Producto @relation(fields: [insumoId], references: [id])
+
+  @@unique([recetaId, insumoId])
+  @@map("recetas_items")
+}
+
+// ---------------------------------------------------------------------------
+// Terceros
+// ---------------------------------------------------------------------------
+
+model Proveedor {
+  id          Int      @id @default(autoincrement())
+  documento   String   @unique
+  razonSocial String
+  contacto    String?
+  telefono    String?
+  email       String?
+  direccion   String?
+  ciudad      String?
+  activo      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  entradas Entrada[]
+
+  @@map("proveedores")
+}
+
+model Cliente {
+  id            Int      @id @default(autoincrement())
+  tipoDocumento String   @default("CC")
+  documento     String   @unique
+  nombre        String
+  contacto      String?
+  telefono      String?
+  email         String?
+  direccion     String?
+  ciudad        String?
+  activo        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  salidas Salida[]
+
+  @@map("clientes")
+}
+
+// ---------------------------------------------------------------------------
+// Movimientos de inventario
+// ---------------------------------------------------------------------------
+
+model Entrada {
+  id              Int             @id @default(autoincrement())
+  numero          String          @unique
+  tipo            TipoEntrada
+  proveedorId     Int?
+  fecha           DateTime        @db.Date
+  documento       String?
+  motivo          String?
+  observaciones   String?
+  total           Decimal         @default(0) @db.Decimal(14, 2)
+  estado          EstadoDocumento @default(ACTIVA)
+  motivoAnulacion String?
+  anuladaEn       DateTime?
+  usuarioId       Int
+  createdAt       DateTime        @default(now())
+
+  proveedor   Proveedor?             @relation(fields: [proveedorId], references: [id])
+  usuario     Usuario                @relation(fields: [usuarioId], references: [id])
+  detalles    EntradaDetalle[]
+  movimientos MovimientoInventario[]
+
+  @@index([fecha])
+  @@map("entradas")
+}
+
+model EntradaDetalle {
+  id            Int     @id @default(autoincrement())
+  entradaId     Int
+  productoId    Int
+  cantidad      Decimal @db.Decimal(14, 3)
+  costoUnitario Decimal @db.Decimal(14, 4)
+  subtotal      Decimal @db.Decimal(14, 2)
+
+  entrada  Entrada  @relation(fields: [entradaId], references: [id], onDelete: Cascade)
+  producto Producto @relation(fields: [productoId], references: [id])
+
+  @@map("entradas_detalle")
+}
+
+model Salida {
+  id              Int             @id @default(autoincrement())
+  numero          String          @unique
+  tipo            TipoSalida
+  clienteId       Int?
+  fecha           DateTime        @db.Date
+  documento       String?
+  motivo          String?
+  observaciones   String?
+  subtotal        Decimal         @default(0) @db.Decimal(14, 2)
+  iva             Decimal         @default(0) @db.Decimal(14, 2)
+  total           Decimal         @default(0) @db.Decimal(14, 2)
+  costoTotal      Decimal         @default(0) @db.Decimal(14, 2)
+  estado          EstadoDocumento @default(ACTIVA)
+  motivoAnulacion String?
+  anuladaEn       DateTime?
+  usuarioId       Int
+  createdAt       DateTime        @default(now())
+
+  cliente     Cliente?               @relation(fields: [clienteId], references: [id])
+  usuario     Usuario                @relation(fields: [usuarioId], references: [id])
+  detalles    SalidaDetalle[]
+  movimientos MovimientoInventario[]
+
+  @@index([fecha])
+  @@index([tipo])
+  @@map("salidas")
+}
+
+model SalidaDetalle {
+  id             Int     @id @default(autoincrement())
+  salidaId       Int
+  productoId     Int
+  cantidad       Decimal @db.Decimal(14, 3)
+  precioUnitario Decimal @default(0) @db.Decimal(14, 2)
+  ivaPorcentaje  Decimal @default(0) @db.Decimal(5, 2)
+  subtotal       Decimal @default(0) @db.Decimal(14, 2)
+  valorIva       Decimal @default(0) @db.Decimal(14, 2)
+  total          Decimal @default(0) @db.Decimal(14, 2)
+  costoUnitario  Decimal @default(0) @db.Decimal(14, 4)
+
+  salida   Salida   @relation(fields: [salidaId], references: [id], onDelete: Cascade)
+  producto Producto @relation(fields: [productoId], references: [id])
+
+  @@map("salidas_detalle")
+}
+
+model OrdenProduccion {
+  id                  Int              @id @default(autoincrement())
+  lote                String           @unique
+  productoId          Int
+  cantidadPlanificada Decimal          @db.Decimal(14, 3)
+  cantidadProducida   Decimal?         @db.Decimal(14, 3)
+  fechaPlanificada    DateTime         @db.Date
+  fechaInicio         DateTime?
+  fechaFin            DateTime?
+  /// Fecha (día) en que se registró la producción terminada; se usa en reportes
+  fechaProduccion     DateTime?        @db.Date
+  estado              EstadoProduccion @default(PLANIFICADA)
+  observaciones       String?
+  motivoCancelacion   String?
+  costoTotal          Decimal          @default(0) @db.Decimal(14, 2)
+  costoUnitario       Decimal          @default(0) @db.Decimal(14, 4)
+  usuarioId           Int
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  producto    Producto               @relation(fields: [productoId], references: [id])
+  usuario     Usuario                @relation(fields: [usuarioId], references: [id])
+  consumos    ConsumoProduccion[]
+  movimientos MovimientoInventario[]
+
+  @@index([estado])
+  @@index([fechaProduccion])
+  @@map("ordenes_produccion")
+}
+
+model ConsumoProduccion {
+  id              Int      @id @default(autoincrement())
+  ordenId         Int
+  insumoId        Int
+  cantidadTeorica Decimal  @db.Decimal(14, 3)
+  cantidadReal    Decimal? @db.Decimal(14, 3)
+  costoUnitario   Decimal  @default(0) @db.Decimal(14, 4)
+
+  orden  OrdenProduccion @relation(fields: [ordenId], references: [id], onDelete: Cascade)
+  insumo Producto        @relation(fields: [insumoId], references: [id])
+
+  @@unique([ordenId, insumoId])
+  @@map("consumos_produccion")
+}
+
+/// Kardex: cada fila es un movimiento con el saldo resultante del producto
+model MovimientoInventario {
+  id                Int            @id @default(autoincrement())
+  productoId        Int
+  fecha             DateTime       @db.Date
+  tipo              TipoMovimiento
+  /// Positiva = entra, negativa = sale
+  cantidad          Decimal        @db.Decimal(14, 3)
+  saldo             Decimal        @db.Decimal(14, 3)
+  costoUnitario     Decimal        @db.Decimal(14, 4)
+  costoPromedio     Decimal        @db.Decimal(14, 4)
+  referencia        String
+  descripcion       String?
+  entradaId         Int?
+  salidaId          Int?
+  ordenProduccionId Int?
+  usuarioId         Int
+  createdAt         DateTime       @default(now())
+
+  producto        Producto         @relation(fields: [productoId], references: [id])
+  entrada         Entrada?         @relation(fields: [entradaId], references: [id])
+  salida          Salida?          @relation(fields: [salidaId], references: [id])
+  ordenProduccion OrdenProduccion? @relation(fields: [ordenProduccionId], references: [id])
+  usuario         Usuario          @relation(fields: [usuarioId], references: [id])
+
+  @@index([productoId, id])
+  @@index([fecha])
+  @@map("movimientos_inventario")
+}
+
+// ---------------------------------------------------------------------------
+// Auditoría
+// ---------------------------------------------------------------------------
+
+model Auditoria {
+  id           Int      @id @default(autoincrement())
+  usuarioId    Int?
+  accion       String
+  entidad      String
+  entidadId    String?
+  descripcion  String?
+  datosAntes   Json?
+  datosDespues Json?
+  ip           String?
+  userAgent    String?
+  createdAt    DateTime @default(now())
+
+  usuario Usuario? @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([entidad, entidadId])
+  @@map("auditoria")
+}
